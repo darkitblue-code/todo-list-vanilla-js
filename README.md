@@ -1,87 +1,110 @@
-Dokumentacja techniczna
+To-Do List
 
-Projekt: To-Do-List
+A simple task management web application built with HTML5, CSS3 and vanilla JavaScript.
 
-Wersja: 1.0
-Status: Funkcjonalność JavaScript ukończona, stylowanie CSS w wersji podstawowej.
+Overview
 
-1. Opis projektu
+To-Do List is a beginner-friendly web application that allows users to manage their daily tasks directly in a web browser.
 
-To-Do-List to prosta aplikacja internetowa służąca do tworzenia i zarządzania listą zadań. Umożliwia dodawanie zadań, oznaczanie ich jako wykonane, usuwanie z listy oraz przechowywanie danych w pamięci lokalnej przeglądarki.
+The application provides basic task management functionality and uses LocalStorage to preserve tasks between page refreshes.
 
-2. Wykorzystane technologie
+Features
 
-- HTML5: struktura strony i elementy formularza.
-- CSS3: podstawowa reguła wizualna dla wykonanych zadań.
-- JavaScript: logika aplikacji i obsługa zdarzeń.
-- LocalStorage: lokalne przechowywanie danych.
-- JSON: konwersja danych podczas zapisywania i odczytywania.
+- Add new tasks.
+- Display tasks in a list.
+- Mark tasks as completed.
+- Delete tasks from the list.
+- Save tasks in browser LocalStorage.
+- Restore saved tasks after refreshing the page.
+- Prevent empty task submissions.
 
-3. Struktura projektu
+Technologies
 
-- "index.html": struktura dokumentu HTML.
-- "style.css": podstawowe style CSS.
-- "script.js": logika działania aplikacji.
+- HTML5
+- CSS3
+- JavaScript (Vanilla JavaScript)
+- LocalStorage API
+- JSON
 
-4. Opis funkcjonalności
+Project Structure
 
-4.1. Dodawanie zadań
+TO-DO-LIST/
+│
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+│
+└── docs/
+    ├── test-cases.md
+    ├── SPEC.md
+    └── ADR.md
 
-Użytkownik wpisuje treść zadania w polu tekstowym i zatwierdza formularz przyciskiem „Dodaj”. JavaScript przechwytuje zdarzenie "submit", zapobiega przeładowaniu strony i pobiera treść zadania.
+Getting Started
 
-Metoda "trim()" usuwa zbędne spacje. Puste zadania nie są dodawane.
+1. Clone the repository
 
-4.2. Wyświetlanie zadań
+git clone YOUR_REPOSITORY_URL
 
-Zadania są tworzone dynamicznie za pomocą "document.createElement("li")" i dodawane do listy przez "appendChild()".
+2. Open the project directory
 
-4.3. Oznaczanie zadań jako wykonane
+cd todo-list
 
-Kliknięcie zadania przełącza klasę CSS "completed" za pomocą "classList.toggle()".
+3. Run the application
 
-W pliku CSS znajduje się podstawowa reguła:
+Open "index.html" in your web browser.
 
-.completed {
-    text-decoration: line-through;
-    color: gray;
-}
+No additional installation or backend server is required.
 
-4.4. Usuwanie zadań
+How It Works
 
-Każde nowe zadanie otrzymuje przycisk „Usuń”. Kliknięcie powoduje usunięcie elementu z widoku za pomocą "li.remove()".
+Tasks are created dynamically using JavaScript DOM manipulation.
 
-4.5. Zapisywanie danych
+The application stores task data in LocalStorage using JSON serialization.
 
-Zadania są przechowywane w tablicy JavaScript. Metoda "JSON.stringify()" przekształca tablicę w tekst, który jest zapisywany w LocalStorage pod kluczem "tasks".
+When the page loads, previously saved tasks are retrieved and displayed in the task list.
 
-4.6. Odczytywanie danych
+Testing
 
-Podczas uruchamiania strony aplikacja pobiera dane za pomocą "localStorage.getItem()". Następnie "JSON.parse()" przekształca tekst w tablicę JavaScript. Metoda "forEach()" odtwarza zapisane zadania na liście.
+The application was tested during implementation.
 
-5. Testowanie
+Testing covered:
 
-Testowanie było prowadzone na bieżąco podczas implementacji. Po dodaniu kolejnych funkcjonalności sprawdzano ich działanie w przeglądarce.
+- Task creation.
+- Empty input validation.
+- Task completion.
+- Task deletion from the visible list.
+- LocalStorage data persistence.
+- Restoring tasks after refreshing the page.
 
-Test| Oczekiwany rezultat| Wynik
-Dodanie zadania| Zadanie pojawia się na liście| Pozytywny
-Dodanie pustego zadania| Puste zadanie nie zostaje dodane| Pozytywny
-Oznaczenie zadania| Tekst zostaje przekreślony| Pozytywny
-Usunięcie zadania| Zadanie znika z listy| Pozytywny
-Zapis w LocalStorage| Dane zostają zapisane| Pozytywny
-Odczyt danych| Zadania pojawiają się po odświeżeniu| Pozytywny
+Detailed test scenarios are available in:
 
-Podczas implementacji wykryto i poprawiono błędy związane z podłączeniem JavaScript, kolejnością deklarowania elementów DOM oraz składnią kodu.
+"docs/test-cases.md"
 
-6. Znane ograniczenia wersji 1.0
+Documentation
 
-- Usuwanie zadania nie aktualizuje tablicy ani LocalStorage. Zadanie może wrócić po odświeżeniu.
-- Status wykonania zadania nie jest zapisywany.
-- Brak funkcji edycji zadań.
-- CSS nie został jeszcze rozbudowany o pełne stylowanie interfejsu.
-- Dane nie są synchronizowane między urządzeniami.
+Additional technical documentation:
 
-7. Podsumowanie
+- "Software Specification" (docs/SPEC.md)
+- "Architecture Decision Records" (docs/ADR.md)
+- "Test Cases" (docs/test-cases.md)
 
-Wersja 1.0 projektu To-Do-List obejmuje podstawową strukturę HTML, podstawową regułę CSS oraz funkcjonalności JavaScript związane z zarządzaniem zadaniami.
+Known Limitations
 
-Projekt posiada działający mechanizm zapisywania i odczytywania danych z LocalStorage. Dalszy rozwój może obejmować rozbudowę stylowania, poprawę zarządzania danymi i dodanie kolejnych funkcji.
+- Deleting a task does not currently update LocalStorage.
+- Completed task status is not persisted.
+- Task editing is not available.
+- Tasks are stored locally and are not synchronized between devices.
+- CSS styling is currently limited to basic completion styling.
+
+Project Status
+
+Version: 1.0
+
+Status: Completed
+
+This is the first version of the project. Further improvements and features may be introduced in future versions.
+
+License
+
+No license has been specified yet.
